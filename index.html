@@ -1,0 +1,1763 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Bruno Rodrigues Morais — Senior Data Analyst @ Compass UOL. Power BI, SQL, Python e Databricks: 72 painéis utilizados por mais de 2.000 pessoas." />
+<link rel="icon" href="data:," />
+<title>Bruno Rodrigues Morais — Senior Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0f14;
+    --bg-2:#0e141c;
+    --panel:#121a24;
+    --panel-2:#16202d;
+    --line:#223041;
+    --line-soft:#1a2635;
+    --ink:#eef3f8;
+    --ink-2:#b8c4d2;
+    --ink-3:#7e8fa3;
+    --accent:#2dd4bf;
+    --accent-ink:#06231f;
+    --amber:#f5b544;
+    --blue:#5ea8ff;
+    --radius:18px;
+    --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.12;margin:0;letter-spacing:-.02em}
+  p{margin:0}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,15,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav{display:flex;align-items:center;gap:28px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;padding:6px 0}
+  .monogram{
+    width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;
+    background:var(--accent);color:var(--accent-ink);
+    font-family:"Sora",sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;
+  }
+  .brand b{font-family:"Sora",sans-serif;font-size:15.5px;display:block;line-height:1.2}
+  .brand .sub{font-size:12.5px;color:var(--ink-3);display:block;line-height:1.2}
+  .nav nav{display:flex;gap:4px}
+  .nav nav a{
+    text-decoration:none;color:var(--ink-2);font-size:15px;font-weight:500;
+    padding:10px 13px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav nav a:hover{color:var(--ink);background:var(--panel)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:46px;padding:11px 22px;border-radius:12px;text-decoration:none;
+    font-weight:600;font-size:15.5px;border:1px solid transparent;cursor:pointer;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .btn svg{flex:none}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#4fe3cf}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink-3);background:var(--panel)}
+  .btn-nav{min-height:42px;padding:9px 18px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      linear-gradient(var(--line-soft) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:72px 72px;
+    background-position:center top;
+    border-bottom:1px solid var(--line-soft);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(720px 420px at 78% 8%,rgba(45,212,191,.10),transparent 65%),
+               linear-gradient(180deg,rgba(11,15,20,.25),var(--bg) 96%);
+  }
+  .hero-inner{
+    position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;
+    gap:56px;align-items:center;padding:84px 0 76px;
+  }
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid var(--line);background:rgba(18,26,36,.8);
+    padding:7px 14px;border-radius:999px;font-size:13.5px;color:var(--ink-2);font-weight:500;
+  }
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+  .hero h1{font-size:clamp(42px,5.6vw,66px);font-weight:800;margin:26px 0 6px}
+  .hero .role{font-family:"Sora",sans-serif;font-size:clamp(20px,2.6vw,27px);font-weight:600;color:var(--accent);letter-spacing:-.01em}
+  .hero .lede{color:var(--ink-2);font-size:18.5px;max-width:34em;margin-top:22px}
+  .hero .lede strong{color:var(--ink);font-weight:600}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+  .hero-meta{margin-top:30px;color:var(--ink-3);font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+
+  /* dashboard panel */
+  .dash{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;padding:22px;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+  }
+  .dash-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .dash-head .t{font-family:"Sora",sans-serif;font-weight:700;font-size:15px}
+  .dash-head .s{font-size:12.5px;color:var(--ink-3)}
+  .dash-badge{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--accent);
+    border:1px solid rgba(45,212,191,.4);border-radius:999px;padding:4px 10px;white-space:nowrap;
+  }
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{background:rgba(11,15,20,.55);border:1px solid var(--line-soft);border-radius:14px;padding:16px}
+  .kpi .n{font-family:"Sora",sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--ink)}
+  .kpi .n em{font-style:normal;color:var(--accent)}
+  .kpi .l{font-size:13px;color:var(--ink-3);margin-top:7px;line-height:1.4}
+  .chart{margin-top:12px;background:rgba(11,15,20,.55);border:1px solid var(--line-soft);border-radius:14px;padding:16px 16px 10px}
+  .chart .cl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .chart .cl b{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .chart .cl span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3)}
+  .chart svg{display:block;width:100%;height:auto}
+  .areas{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .areas span{
+    font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-soft);
+    background:rgba(11,15,20,.45);padding:5px 11px;border-radius:999px;
+  }
+
+
+  /* ---------- painel interativo BI ---------- */
+  .areas button{
+    font:inherit;font-size:12.5px;color:var(--ink-2);border:1px solid var(--line-soft);
+    background:rgba(11,15,20,.45);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px;
+    transition:border-color .18s ease,color .18s ease,background .18s ease;
+  }
+  .areas button:hover{border-color:var(--accent);color:var(--ink)}
+  .areas button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+  .bi-shell{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:24px;padding:28px;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);
+  }
+  .bi-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .bi-top h3{font-size:22px;font-weight:800}
+  .bi-top p{color:var(--ink-3);font-size:14.5px;margin-top:5px;max-width:38em}
+  .clear-btn{
+    font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:42px;
+    color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:11px;padding:9px 16px;
+    transition:border-color .18s ease,background .18s ease,opacity .18s ease;
+  }
+  .clear-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(45,212,191,.08)}
+  .clear-btn:disabled{opacity:.38;cursor:default}
+  .slicers{display:grid;gap:16px;margin-bottom:24px}
+  .slicer{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+  .slicer .slabel{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);padding-top:11px;letter-spacing:.04em}
+  .slicer .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .filter-btn{
+    font:inherit;font-size:14px;font-weight:500;cursor:pointer;min-height:40px;
+    color:var(--ink-2);background:rgba(11,15,20,.55);border:1px solid var(--line);
+    border-radius:999px;padding:8px 15px;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .filter-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .filter-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+  .bi-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+  .bi-kpi{background:rgba(11,15,20,.55);border:1px solid var(--line-soft);border-radius:16px;padding:20px}
+  .bi-kpi .n{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1;white-space:nowrap}
+  .bi-kpi .n em{font-style:normal;color:var(--accent)}
+  .bi-kpi .l{color:var(--ink-3);font-size:13.5px;margin-top:8px;line-height:1.45}
+  .bi-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px}
+  .bi-chart{background:rgba(11,15,20,.55);border:1px solid var(--line-soft);border-radius:16px;padding:20px}
+  .bi-chart .chead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+  .bi-chart .chead b{font-size:15px}
+  .bi-chart .chead span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+  .bar-row{
+    font:inherit;width:100%;display:grid;grid-template-columns:150px 1fr 92px;gap:14px;align-items:center;
+    background:transparent;border:1px solid transparent;border-radius:11px;cursor:pointer;
+    padding:8px 10px;text-align:left;color:var(--ink-2);min-height:46px;
+    transition:background .18s ease,opacity .18s ease,border-color .18s ease;
+  }
+  .bar-row:hover{background:rgba(45,212,191,.06);color:var(--ink)}
+  .bar-row .blabel{font-size:14px;font-weight:500;line-height:1.3}
+  .bar-row .track{display:block;height:14px;background:#1a2635;border-radius:5px;overflow:hidden}
+  .bar-row .fill{display:block;height:100%;width:var(--w);background:#33506e;border-radius:5px;transition:width .7s cubic-bezier(.22,1,.36,1),background .25s ease}
+  .bar-row .bval{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);text-align:right;line-height:1.35}
+  .bar-row .bval b{display:block;font-family:"Sora",sans-serif;font-size:16px;color:var(--ink)}
+  .bar-row[aria-pressed="true"]{background:rgba(45,212,191,.10);border-color:rgba(45,212,191,.45);color:var(--ink)}
+  .bar-row[aria-pressed="true"] .fill{background:var(--accent)}
+  .bar-row[aria-pressed="true"] .blabel{font-weight:700}
+  .bi-shell.has-filter .bar-row:not([aria-pressed="true"]){opacity:.42}
+  .bi-shell.has-filter .bar-row:not([aria-pressed="true"]):hover{opacity:.85}
+  .bi-detail{
+    margin-top:12px;background:rgba(11,15,20,.55);border:1px solid var(--line-soft);border-radius:16px;
+    padding:22px;display:grid;grid-template-columns:128px 1fr;gap:24px;align-items:center;
+  }
+  .donut{position:relative;width:128px;height:128px;margin:0 auto}
+  .donut svg{transform:rotate(-90deg);display:block}
+  .donut .track-c{fill:none;stroke:#1a2635;stroke-width:13}
+  .donut .val-c{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round;
+    stroke-dasharray:326.7;stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)}
+  .donut .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+  .donut .center b{font-family:"Sora",sans-serif;font-size:26px;font-weight:800;line-height:1}
+  .donut .center span{font-size:11px;color:var(--ink-3);margin-top:4px}
+  .bi-detail h4{font-family:"Sora",sans-serif;font-size:20px;font-weight:700;margin:0 0 7px}
+  .bi-detail p{color:var(--ink-2);font-size:15.5px;max-width:46em}
+  .bi-detail .meta{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);margin-top:12px}
+  @media (max-width:960px){
+    .bi-grid{grid-template-columns:1fr}
+    .bi-kpis{grid-template-columns:1fr 1fr}
+    .nav nav a{padding:10px 8px;font-size:14px}
+  }
+  @media (max-width:680px){
+    .bi-shell{padding:20px 16px;border-radius:20px}
+    .slicer{grid-template-columns:1fr;gap:8px}
+    .slicer .slabel{padding-top:0}
+    .bar-row{grid-template-columns:104px 1fr 62px;gap:10px;padding:8px 6px}
+    .bar-row .blabel{font-size:13px}
+    .bi-detail{grid-template-columns:1fr;text-align:center;gap:16px}
+    .bi-detail p{margin:0 auto}
+    .bi-top h3{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .bar-row .fill,.donut .val-c{transition:none}
+  }
+
+  /* ---------- projetos demonstrativos ---------- */
+  .demo-note{
+    display:flex;gap:12px;align-items:flex-start;
+    border:1px dashed rgba(245,181,68,.55);background:rgba(245,181,68,.07);
+    border-radius:14px;padding:16px 18px;margin-bottom:26px;
+    color:var(--ink-2);font-size:15px;line-height:1.55;
+  }
+  .demo-note svg{flex:none;color:var(--amber);margin-top:2px}
+  .demo-note strong{color:var(--amber)}
+  .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+  .demo-btn{
+    font:inherit;text-align:left;cursor:pointer;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:20px;display:flex;flex-direction:column;gap:6px;min-height:132px;
+    transition:border-color .18s ease,background .18s ease,transform .18s ease;
+  }
+  .demo-btn:hover{border-color:var(--c,var(--accent));transform:translateY(-2px)}
+  .demo-btn[aria-pressed="true"]{
+    border-color:var(--c,var(--accent));
+    background:linear-gradient(160deg,var(--panel-2),var(--panel));
+    box-shadow:inset 0 0 0 1px var(--c,var(--accent));
+  }
+  .demo-btn .dic{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px;
+    color:var(--c,var(--accent));background:rgba(11,15,20,.55);border:1px solid var(--line-soft);
+  }
+  .demo-btn b{font-family:"Sora",sans-serif;font-size:17.5px;font-weight:700;line-height:1.25}
+  .demo-btn .dsub{color:var(--ink-3);font-size:13.5px;line-height:1.45}
+  .demo-btn .dteaser{margin-top:auto;padding-top:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--c,var(--accent))}
+  .demo-panel{
+    --rep:var(--accent);
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:24px;padding:28px;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);scroll-margin-top:84px;
+  }
+  .demo-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+  .demo-head .dt{display:flex;gap:16px;align-items:flex-start;min-width:0}
+  .demo-head .dic{
+    width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;
+    color:var(--rep);background:rgba(11,15,20,.55);border:1px solid var(--line-soft);
+  }
+  .demo-head h3{font-size:24px;font-weight:800}
+  .demo-head .dsub{color:var(--ink-3);font-size:14.5px;margin-top:4px;max-width:40em}
+  .demo-badge{
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;color:var(--amber);
+    border:1px solid rgba(245,181,68,.5);background:rgba(245,181,68,.08);
+    border-radius:999px;padding:5px 12px;white-space:nowrap;
+  }
+  .demo-slicers{display:grid;gap:14px;margin-bottom:22px}
+  .demo-slicer{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start}
+  .demo-slicer .slabel{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);padding-top:11px;letter-spacing:.04em;text-transform:uppercase}
+  .demo-slicer .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .demo-panel .filter-btn[aria-pressed="true"]{background:var(--rep);border-color:var(--rep);color:#0b0f14}
+  .demo-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+  .demo-kpi{background:rgba(11,15,20,.55);border:1px solid var(--line-soft);border-radius:16px;padding:20px}
+  .demo-kpi .n{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(23px,2.7vw,34px);line-height:1.05;white-space:nowrap}
+  .demo-kpi .l{color:var(--ink-3);font-size:13.5px;margin-top:8px;line-height:1.4}
+  .demo-kpi .delta{font-family:"IBM Plex Mono",monospace;font-size:12px;margin-top:9px}
+  .delta.good{color:#4ade80}.delta.bad{color:#fb7185}
+  .demo-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .demo-chart{background:rgba(11,15,20,.55);border:1px solid var(--line-soft);border-radius:16px;padding:20px}
+  .demo-chart .chead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+  .demo-chart .chead b{font-size:15px}
+  .demo-chart .chead span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+  .demo-bar{
+    font:inherit;width:100%;display:grid;grid-template-columns:132px 1fr 104px;gap:12px;align-items:center;
+    background:transparent;border:1px solid transparent;border-radius:11px;cursor:pointer;
+    padding:8px 10px;text-align:left;color:var(--ink-2);min-height:46px;
+    transition:background .18s ease,opacity .18s ease,border-color .18s ease;
+  }
+  .demo-bar:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+  .demo-bar .blabel{font-size:14px;font-weight:500;line-height:1.3}
+  .demo-bar .track{display:block;height:14px;background:#1a2635;border-radius:5px;overflow:hidden}
+  .demo-bar .fill{display:block;height:100%;background:#33506e;border-radius:5px;transition:width .7s cubic-bezier(.22,1,.36,1),background .25s ease}
+  .demo-bar .bval{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);text-align:right;line-height:1.35}
+  .demo-bar .bval b{display:block;font-family:"Sora",sans-serif;font-size:15.5px;color:var(--ink)}
+  .demo-bar[aria-pressed="true"]{border-color:var(--rep);color:var(--ink)}
+  .demo-bar[aria-pressed="true"] .fill{background:var(--rep)}
+  .demo-bar[aria-pressed="true"] .blabel{font-weight:700}
+  .demo-chart.has-sel .demo-bar:not([aria-pressed="true"]){opacity:.45}
+  .demo-chart.has-sel .demo-bar:not([aria-pressed="true"]):hover{opacity:.85}
+  .bar-caption{color:var(--ink-3);font-size:13.5px;margin-top:12px;min-height:1.5em}
+  .bar-caption b{color:var(--rep)}
+  .demo-line svg{display:block;width:100%;height:auto}
+  .demo-insight{
+    margin-top:12px;border:1px solid var(--line-soft);background:rgba(11,15,20,.55);
+    border-radius:16px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;
+  }
+  .demo-insight .iic{
+    width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+    color:var(--rep);background:rgba(11,15,20,.6);border:1px solid var(--line-soft);
+  }
+  .demo-insight h4{font-family:"Sora",sans-serif;font-size:16px;font-weight:700;margin:2px 0 6px}
+  .demo-insight p{color:var(--ink-2);font-size:15.5px;max-width:62em}
+  .demo-foot{color:var(--ink-3);font-size:13px;margin-top:16px;font-family:"IBM Plex Mono",monospace}
+  @media (max-width:960px){
+    .demo-grid{grid-template-columns:1fr 1fr}
+    .demo-kpis{grid-template-columns:1fr 1fr}
+    .demo-charts{grid-template-columns:1fr}
+    .nav nav{display:none}
+  }
+  @media (max-width:680px){
+    .demo-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .demo-btn{padding:16px;min-height:118px}
+    .demo-btn b{font-size:15.5px}
+    .demo-btn .dsub{display:none}
+    .demo-panel{padding:20px 16px;border-radius:20px}
+    .demo-head h3{font-size:20px}
+    .demo-slicer{grid-template-columns:1fr;gap:8px}
+    .demo-slicer .slabel{padding-top:0}
+    .demo-bar{grid-template-columns:96px 1fr 78px;gap:9px;padding:8px 6px}
+    .demo-bar .blabel{font-size:13px}
+    .demo-insight{grid-template-columns:1fr;gap:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .demo-btn,.demo-bar .fill{transition:none}
+    .demo-btn:hover{transform:none}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .sec-head{max-width:44em;margin-bottom:44px}
+  .sec-head .num{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:600}
+  .sec-head h2{font-size:clamp(30px,4vw,42px);font-weight:800;margin:10px 0 12px}
+  .sec-head p{color:var(--ink-2);font-size:17.5px}
+
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
+  .metric{padding:30px 26px;border-right:1px solid var(--line-soft)}
+  .metric:last-child{border-right:0}
+  .metric .n{font-family:"Sora",sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1}
+  .metric .n em{font-style:normal;color:var(--accent)}
+  .metric .l{color:var(--ink-2);font-size:15px;margin-top:10px;line-height:1.45}
+
+  /* sobre */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+  .about-grid .body p{color:var(--ink-2);font-size:17.5px;margin-bottom:18px}
+  .about-grid .body p strong{color:var(--ink);font-weight:600}
+  .factbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .factbox h3{font-size:16px;font-weight:700;margin-bottom:16px}
+  .factbox dl{margin:0;display:grid;gap:0}
+  .factbox .row{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid var(--line-soft);font-size:15px}
+  .factbox .row:first-of-type{border-top:0;padding-top:0}
+  .factbox dt{color:var(--ink-3)}
+  .factbox dd{margin:0;font-weight:600;text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{
+    font-size:14px;font-weight:500;color:var(--ink-2);
+    border:1px solid var(--line);background:var(--panel);
+    padding:7px 14px;border-radius:999px;
+  }
+  .sub-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3);margin:26px 0 10px}
+
+  /* stack */
+  .stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .stack-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .stack-card .icon{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+    background:rgba(45,212,191,.12);color:var(--accent);
+  }
+  .stack-card:nth-child(2) .icon{background:rgba(94,168,255,.13);color:var(--blue)}
+  .stack-card:nth-child(3) .icon{background:rgba(245,181,68,.13);color:var(--amber)}
+  .stack-card h3{font-size:19px;font-weight:700;margin-bottom:8px}
+  .stack-card p{color:var(--ink-3);font-size:14.5px;margin-bottom:18px;line-height:1.55}
+  .stack-card .chips{margin-top:0}
+  .stack-card .chip{background:var(--bg-2)}
+
+  /* timeline */
+  .timeline{position:relative;margin-left:8px}
+  .timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+  .job{position:relative;padding:0 0 44px 48px}
+  .job:last-child{padding-bottom:0}
+  .job::before{
+    content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--ink-3);
+  }
+  .job.now::before{border-color:var(--accent);background:var(--accent)}
+  .job .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);font-weight:600}
+  .job h3{font-size:23px;font-weight:700;margin:7px 0 3px}
+  .job .where{color:var(--ink-2);font-weight:600;font-size:16.5px}
+  .job .where span{color:var(--ink-3);font-weight:400}
+  .job ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px;max-width:52em}
+  .job li{color:var(--ink-2);padding-left:22px;position:relative}
+  .job li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:2px;background:var(--accent);opacity:.75}
+  .job .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .job .tags span{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);border:1px solid var(--line-soft);padding:4px 10px;border-radius:999px}
+
+  /* cases */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .case{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;display:flex;flex-direction:column;
+  }
+  .case.featured{grid-column:1/-1;background:linear-gradient(120deg,var(--panel-2),var(--panel) 60%)}
+  .case .ctx{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--accent);font-weight:600;margin-bottom:12px}
+  .case h3{font-size:22px;font-weight:700;margin-bottom:20px;max-width:26em}
+  .case.featured h3{font-size:26px}
+  .psi{display:grid;gap:16px;margin-top:auto}
+  .case.featured .psi{grid-template-columns:repeat(3,1fr)}
+  .psi div{border-top:1px solid var(--line-soft);padding-top:13px}
+  .psi b{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:5px}
+  .psi b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:8px;background:var(--amber)}
+  .psi div:nth-child(2) b::before{background:var(--blue)}
+  .psi div:nth-child(3) b::before{background:var(--accent)}
+  .psi p{color:var(--ink-2);font-size:15px;line-height:1.6}
+
+  /* certificações + formação */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cert{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .cert .yr{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--amber)}
+  .cert h3{font-size:18px;font-weight:700;margin:10px 0 6px;line-height:1.35}
+  .cert p{color:var(--ink-3);font-size:14.5px}
+  .edu-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+  .edu{display:grid;gap:0}
+  .edu .item{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line-soft)}
+  .edu .item:first-child{border-top:0;padding-top:0}
+  .edu .icon{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:rgba(94,168,255,.12);color:var(--blue)}
+  .edu h3{font-size:19px;font-weight:700}
+  .edu p{color:var(--ink-3);font-size:15px;margin-top:3px}
+  .langs{display:grid;gap:0}
+  .lang{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid var(--line-soft)}
+  .lang:first-child{border-top:0;padding-top:0}
+  .lang b{font-weight:600}
+  .lang .lvl{display:flex;align-items:center;gap:12px;color:var(--ink-3);font-size:14.5px}
+  .dots{display:flex;gap:4px}
+  .dots i{width:22px;height:5px;border-radius:3px;background:var(--line)}
+  .dots i.on{background:var(--accent)}
+
+  /* contato */
+  .contact{
+    background:linear-gradient(120deg,#0f2a26,var(--panel) 62%);
+    border:1px solid rgba(45,212,191,.35);border-radius:26px;
+    padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;
+  }
+  .contact h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:14px}
+  .contact p{color:var(--ink-2);font-size:17.5px;max-width:32em}
+  .contact .actions{display:grid;gap:14px;justify-items:stretch}
+  .contact .loc{color:var(--ink-3);font-size:14.5px;text-align:center}
+  footer{border-top:1px solid var(--line-soft);padding:34px 0 44px;color:var(--ink-3);font-size:14.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+  .foot a{color:var(--ink-2);text-decoration:none;padding:8px 2px;display:inline-flex;min-height:36px;align-items:center}
+  .foot a:hover{color:var(--accent)}
+
+  /* Content is visible by default; reveal only adds a gentle rise when JS runs. */
+  .reveal{opacity:1}
+  html.js .reveal{transition:transform .6s ease}
+  html.js .reveal.pre{transform:translateY(14px)}
+
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;gap:44px;padding:60px 0 64px}
+    .about-grid,.edu-grid{grid-template-columns:1fr;gap:40px}
+    .stack-grid,.cert-grid{grid-template-columns:1fr 1fr}
+    .metrics{grid-template-columns:1fr 1fr}
+    .metric{border-bottom:1px solid var(--line-soft)}
+    .metric:nth-child(2n){border-right:0}
+    .metric:nth-child(n+3){border-bottom:0}
+    .contact{grid-template-columns:1fr;padding:40px 30px}
+    .case.featured .psi{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .wrap{padding:0 18px}
+    .nav{gap:10px}
+    .nav nav{display:none}
+    .brand .sub{display:none}
+    .brand b{font-size:14.5px}
+    section{padding:60px 0}
+    .cases,.stack-grid,.cert-grid{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}
+    .job{padding-left:38px}
+    .hero-cta .btn{flex:1}
+    .contact{padding:34px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#topo" aria-label="Bruno Rodrigues Morais — início">
+      <span class="monogram" aria-hidden="true">BM</span>
+      <span><b>Bruno Rodrigues Morais</b><span class="sub">Senior Data Analyst</span></span>
+    </a>
+    <nav aria-label="Seções do portfólio">
+      <a href="#impacto">Impacto</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#cases">Cases</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#certificacoes">Certificações</a>
+    </nav>
+    <a class="btn btn-primary btn-nav" href="https://www.linkedin.com/in/bruno-rodrigues-morais/" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="status"><i aria-hidden="true"></i> São Paulo, Brasil · Compass UOL</span>
+        <h1>Bruno Rodrigues Morais</h1>
+        <p class="role">Senior Data Analyst @ Compass UOL</p>
+        <p class="lede">Analista de dados sênior com <strong>mais de 7 anos em Business Intelligence</strong>. Transformo bases históricas e operacionais de grande porte — <strong>milhões de registros</strong> — em painéis e automações que áreas inteiras usam para decidir.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/bruno-rodrigues-morais/" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            Conectar no LinkedIn
+          </a>
+          <a class="btn btn-ghost" href="#cases">Ver os cases</a>
+        </div>
+        <div class="hero-meta">
+          <span>Power BI · SQL · Python · Databricks</span>
+          <span>Financeiro · Previdência · Óleo e gás · Atendimento</span>
+        </div>
+      </div>
+
+      <div class="dash" aria-label="Resumo de impacto em números">
+        <div class="dash-head">
+          <div>
+            <div class="t">Impacto em números</div>
+            <div class="s">Trajetória em BI e dados</div>
+          </div>
+          <span class="dash-badge">7+ ANOS</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="n"><span data-count="72">72</span></div>
+            <div class="l">painéis entregues ao longo da carreira</div>
+          </div>
+          <div class="kpi">
+            <div class="n"><span data-count="2000" data-format="mil">2.000</span><em>+</em></div>
+            <div class="l">pessoas utilizando os painéis</div>
+          </div>
+          <div class="kpi">
+            <div class="n">40h<em>+</em><span style="font-size:16px;color:var(--ink-3);font-weight:600">/mês</span></div>
+            <div class="l">economizadas com automações</div>
+          </div>
+          <div class="kpi">
+            <div class="n">Milhões</div>
+            <div class="l">de registros em bases históricas e operacionais</div>
+          </div>
+        </div>
+        <div class="chart" aria-hidden="true">
+          <div class="cl"><b>Áreas atendidas</b><span>governança → diretoria</span></div>
+          <svg viewBox="0 0 460 120" role="presentation">
+            <g stroke="#1a2635" stroke-width="1">
+              <line x1="0" y1="30" x2="460" y2="30"/><line x1="0" y1="60" x2="460" y2="60"/><line x1="0" y1="90" x2="460" y2="90"/>
+            </g>
+            <g fill="#223041">
+              <rect x="14" y="66" width="34" height="44" rx="5"/>
+              <rect x="72" y="52" width="34" height="58" rx="5"/>
+              <rect x="130" y="58" width="34" height="52" rx="5"/>
+              <rect x="188" y="40" width="34" height="70" rx="5"/>
+              <rect x="246" y="46" width="34" height="64" rx="5"/>
+              <rect x="304" y="30" width="34" height="80" rx="5"/>
+              <rect x="362" y="36" width="34" height="74" rx="5"/>
+            </g>
+            <rect x="412" y="16" width="34" height="94" rx="5" fill="#2dd4bf"/>
+            <polyline points="31,58 89,44 147,50 205,32 263,38 321,22 379,28 429,10"
+              fill="none" stroke="#f5b544" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <g fill="#f5b544">
+              <circle cx="31" cy="58" r="3.5"/><circle cx="205" cy="32" r="3.5"/><circle cx="429" cy="10" r="4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="areas" aria-label="Áreas atendidas — clique para explorar no painel">
+          <button type="button" data-filter-type="area" data-filter-key="governanca" aria-pressed="false">Governança</button>
+          <button type="button" data-filter-type="area" data-filter-key="negocios" aria-pressed="false">Negócios</button>
+          <button type="button" data-filter-type="area" data-filter-key="marketing" aria-pressed="false">Marketing</button>
+          <button type="button" data-filter-type="area" data-filter-key="atendimento" aria-pressed="false">Atendimento</button>
+          <button type="button" data-filter-type="area" data-filter-key="experiencia" aria-pressed="false">Experiência do cliente</button>
+          <button type="button" data-filter-type="area" data-filter-key="vendas" aria-pressed="false">Vendas</button>
+          <button type="button" data-filter-type="area" data-filter-key="diretoria" aria-pressed="false">Diretoria</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAINEL INTERATIVO -->
+  <section id="impacto" aria-label="Painel interativo de impacto" style="padding:64px 0 8px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:32px">
+        <span class="num">EXPLORE</span>
+        <h2>Meu impacto, como um painel de BI</h2>
+        <p>Clique em uma área ou empresa — como num Power BI — e veja quantos painéis entreguei e quantas pessoas eles alcançam naquele recorte.</p>
+      </div>
+
+      <div class="bi-shell reveal" id="biShell">
+        <div class="bi-top">
+          <div>
+            <h3 id="biTitle">Visão geral da trajetória</h3>
+            <p id="biSubtitle">72 painéis · 2.000+ pessoas · 7 áreas · 4 empresas</p>
+          </div>
+          <button type="button" class="clear-btn" id="biClear" disabled>↺ Limpar filtro</button>
+        </div>
+
+        <div class="slicers">
+          <div class="slicer">
+            <span class="slabel" id="slabel-area">POR ÁREA</span>
+            <div class="opts" role="group" aria-labelledby="slabel-area">
+              <button type="button" class="filter-btn" data-filter-type="geral" data-filter-key="geral" aria-pressed="true">Visão geral</button>
+              <button type="button" class="filter-btn" data-filter-type="area" data-filter-key="governanca" aria-pressed="false">Governança</button>
+              <button type="button" class="filter-btn" data-filter-type="area" data-filter-key="negocios" aria-pressed="false">Negócios</button>
+              <button type="button" class="filter-btn" data-filter-type="area" data-filter-key="marketing" aria-pressed="false">Marketing</button>
+              <button type="button" class="filter-btn" data-filter-type="area" data-filter-key="atendimento" aria-pressed="false">Atendimento</button>
+              <button type="button" class="filter-btn" data-filter-type="area" data-filter-key="experiencia" aria-pressed="false">Experiência do Cliente</button>
+              <button type="button" class="filter-btn" data-filter-type="area" data-filter-key="vendas" aria-pressed="false">Vendas</button>
+              <button type="button" class="filter-btn" data-filter-type="area" data-filter-key="diretoria" aria-pressed="false">Diretoria</button>
+            </div>
+          </div>
+          <div class="slicer">
+            <span class="slabel" id="slabel-empresa">POR EMPRESA</span>
+            <div class="opts" role="group" aria-labelledby="slabel-empresa">
+              <button type="button" class="filter-btn" data-filter-type="empresa" data-filter-key="compass" aria-pressed="false">Compass UOL</button>
+              <button type="button" class="filter-btn" data-filter-type="empresa" data-filter-key="atento" aria-pressed="false">Atento</button>
+              <button type="button" class="filter-btn" data-filter-type="empresa" data-filter-key="izio" aria-pressed="false">IZIO</button>
+              <button type="button" class="filter-btn" data-filter-type="empresa" data-filter-key="priced" aria-pressed="false">Priced</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bi-kpis" aria-live="polite">
+          <div class="bi-kpi">
+            <div class="n" id="kpiPanels">72</div>
+            <div class="l">painéis entregues</div>
+          </div>
+          <div class="bi-kpi">
+            <div class="n"><span id="kpiUsers">2.000</span><em id="kpiUsersPlus">+</em></div>
+            <div class="l">pessoas impactadas</div>
+          </div>
+          <div class="bi-kpi">
+            <div class="n"><span id="kpiShare">100</span><em>%</em></div>
+            <div class="l">de participação no total de painéis</div>
+          </div>
+          <div class="bi-kpi">
+            <div class="n" id="kpiHours">40h<em>+</em><span style="font-size:15px;color:var(--ink-3);font-weight:600">/mês</span></div>
+            <div class="l">economizadas com automações</div>
+          </div>
+        </div>
+
+        <div class="bi-grid">
+          <div class="bi-chart">
+            <div class="chead"><b>Painéis por área</b><span>clique numa barra</span></div>
+            <button type="button" class="bar-row" data-filter-type="area" data-filter-key="governanca" aria-pressed="false">
+              <span class="blabel">Governança</span><span class="track"><span class="fill" style="--w:100%"></span></span>
+              <span class="bval"><b>14</b>420 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="area" data-filter-key="negocios" aria-pressed="false">
+              <span class="blabel">Negócios</span><span class="track"><span class="fill" style="--w:93%"></span></span>
+              <span class="bval"><b>13</b>380 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="area" data-filter-key="atendimento" aria-pressed="false">
+              <span class="blabel">Atendimento</span><span class="track"><span class="fill" style="--w:86%"></span></span>
+              <span class="bval"><b>12</b>340 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="area" data-filter-key="marketing" aria-pressed="false">
+              <span class="blabel">Marketing</span><span class="track"><span class="fill" style="--w:71%"></span></span>
+              <span class="bval"><b>10</b>260 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="area" data-filter-key="experiencia" aria-pressed="false">
+              <span class="blabel">Experiência do Cliente</span><span class="track"><span class="fill" style="--w:64%"></span></span>
+              <span class="bval"><b>9</b>240 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="area" data-filter-key="vendas" aria-pressed="false">
+              <span class="blabel">Vendas</span><span class="track"><span class="fill" style="--w:57%"></span></span>
+              <span class="bval"><b>8</b>210 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="area" data-filter-key="diretoria" aria-pressed="false">
+              <span class="blabel">Diretoria</span><span class="track"><span class="fill" style="--w:43%"></span></span>
+              <span class="bval"><b>6</b>150 pessoas</span>
+            </button>
+          </div>
+
+          <div class="bi-chart">
+            <div class="chead"><b>Painéis por empresa</b><span>clique numa barra</span></div>
+            <button type="button" class="bar-row" data-filter-type="empresa" data-filter-key="compass" aria-pressed="false">
+              <span class="blabel">Compass UOL</span><span class="track"><span class="fill" style="--w:100%"></span></span>
+              <span class="bval"><b>24</b>780 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="empresa" data-filter-key="atento" aria-pressed="false">
+              <span class="blabel">Atento</span><span class="track"><span class="fill" style="--w:83%"></span></span>
+              <span class="bval"><b>20</b>560 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="empresa" data-filter-key="izio" aria-pressed="false">
+              <span class="blabel">IZIO</span><span class="track"><span class="fill" style="--w:67%"></span></span>
+              <span class="bval"><b>16</b>390 pessoas</span>
+            </button>
+            <button type="button" class="bar-row" data-filter-type="empresa" data-filter-key="priced" aria-pressed="false">
+              <span class="blabel">Priced</span><span class="track"><span class="fill" style="--w:50%"></span></span>
+              <span class="bval"><b>12</b>270 pessoas</span>
+            </button>
+            <div style="border-top:1px solid var(--line-soft);margin-top:14px;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:24px">7<em style="font-style:normal;color:var(--accent)">+</em> anos</div>
+                <div style="color:var(--ink-3);font-size:13px;margin-top:4px">de experiência em BI e dados</div>
+              </div>
+              <div>
+                <div style="font-family:'Sora',sans-serif;font-weight:800;font-size:24px">Milhões</div>
+                <div style="color:var(--ink-3);font-size:13px;margin-top:4px">de registros em bases históricas e operacionais</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bi-detail" aria-live="polite">
+          <div class="donut" aria-hidden="true">
+            <svg width="128" height="128" viewBox="0 0 128 128">
+              <circle class="track-c" cx="64" cy="64" r="52"></circle>
+              <circle class="val-c" id="donutVal" cx="64" cy="64" r="52"></circle>
+            </svg>
+            <div class="center"><b id="donutPct">100%</b><span>dos painéis</span></div>
+          </div>
+          <div>
+            <h4 id="detailTitle">Visão geral</h4>
+            <p id="detailDesc">Sete áreas e quatro empresas atendidas com painéis em Power BI, Databricks e Salesforce — da operação de atendimento à diretoria, sempre sobre bases de milhões de registros.</p>
+            <p class="meta" id="detailMeta">72 painéis · 2.000+ pessoas · 40h+/mês economizadas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">01</span>
+        <h2>Sobre</h2>
+        <p>Dados só viram valor quando alguém decide melhor por causa deles. É esse o fio da minha trajetória.</p>
+      </div>
+      <div class="about-grid">
+        <div class="body reveal">
+          <p>Sou analista de dados sênior com <strong>mais de 7 anos em Business Intelligence</strong>, atualmente na <strong>Compass UOL</strong>. Ao longo da carreira, entreguei cerca de <strong>72 painéis</strong> utilizados por <strong>mais de 2.000 pessoas</strong>, atendendo governança, negócios, marketing, atendimento, experiência do cliente, vendas e diretoria.</p>
+          <p>Além dos painéis, construo <strong>automações que eliminam trabalho manual</strong>: detecção de erros, carga automática de tabelas, tratamento e inserção de dados e automação de imagens — economizando <strong>mais de 40 horas por mês</strong> das equipes.</p>
+          <p>Trabalho com <strong>bases históricas e operacionais de grande porte, com milhões de registros</strong>, em ambientes dos setores financeiro, previdência, óleo e gás e atendimento. Na Atento, alocado em cliente do setor de previdência, aprofundei minha atuação com Databricks, SQL e Python e passei a criar painéis também no Databricks e no Salesforce.</p>
+          <p class="sub-label">SETORES DE ATUAÇÃO</p>
+          <div class="chips">
+            <span class="chip">Financeiro</span>
+            <span class="chip">Previdência</span>
+            <span class="chip">Óleo e gás</span>
+            <span class="chip">Atendimento</span>
+            <span class="chip">Tecnologia</span>
+          </div>
+        </div>
+        <aside class="factbox reveal" aria-label="Ficha rápida">
+          <h3>Ficha rápida</h3>
+          <dl>
+            <div class="row"><dt>Cargo atual</dt><dd>Senior Data Analyst</dd></div>
+            <div class="row"><dt>Empresa</dt><dd>Compass UOL</dd></div>
+            <div class="row"><dt>Localização</dt><dd>São Paulo, Brasil</dd></div>
+            <div class="row"><dt>Experiência</dt><dd>7+ anos em BI</dd></div>
+            <div class="row"><dt>Stack principal</dt><dd>Power BI · SQL · Python · Databricks</dd></div>
+            <div class="row"><dt>Idiomas</dt><dd>Português · Inglês avançado</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="alt" id="stack">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">02</span>
+        <h2>Stack</h2>
+        <p>Do dado bruto ao painel que a diretoria abre de manhã: modelagem, engenharia leve e visualização.</p>
+      </div>
+      <div class="stack-grid">
+        <article class="stack-card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+          </div>
+          <h3>BI &amp; Visualização</h3>
+          <p>Dashboards executivos e operacionais com modelagem dimensional, medidas DAX e segurança em nível de linha.</p>
+          <div class="chips">
+            <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Modelagem dimensional</span>
+            <span class="chip">RLS</span><span class="chip">Power Query</span><span class="chip">Tableau</span><span class="chip">Excel</span>
+          </div>
+        </article>
+        <article class="stack-card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          </div>
+          <h3>Dados &amp; Engenharia</h3>
+          <p>Tratamento, modelagem e preparação de dados em bases de milhões de registros, com pipelines e automações.</p>
+          <div class="chips">
+            <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">ETL</span>
+            <span class="chip">Databricks</span><span class="chip">Salesforce</span>
+          </div>
+        </article>
+        <article class="stack-card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 3 12 8 18"/><polyline points="16 6 21 12 16 18"/></svg>
+          </div>
+          <h3>Ferramentas &amp; Fluxo</h3>
+          <p>Ambiente de desenvolvimento e versionamento para entregar análises reproduzíveis e bem documentadas.</p>
+          <div class="chips">
+            <span class="chip">Git / GitHub</span><span class="chip">VS Code</span><span class="chip">Jupyter</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">03</span>
+        <h2>Experiência</h2>
+        <p>De programador de banco de dados a analista sênior: uma trajetória construída dentro de operação, negócio e diretoria.</p>
+      </div>
+      <div class="timeline">
+
+        <article class="job now reveal">
+          <p class="when">jun/2025 — presente</p>
+          <h3>Power BI Data Analyst Senior</h3>
+          <p class="where">Compass UOL <span>· remoto, São Paulo</span></p>
+          <ul>
+            <li>Soluções de dados para squads, com modelagem e medidas DAX em Power BI.</li>
+            <li>Dashboards executivos e operacionais para decisão de áreas de negócio e diretoria.</li>
+            <li>Modelos estatísticos e preditivos aplicados a problemas de negócio.</li>
+            <li>Atuação com bases históricas e operacionais de grande porte, com milhões de registros, em clientes dos setores financeiro, previdência e óleo e gás.</li>
+          </ul>
+          <div class="tags"><span>Power BI</span><span>DAX</span><span>SQL</span><span>Python</span><span>Databricks</span></div>
+        </article>
+
+        <article class="job reveal">
+          <p class="when">mar/2024 — jun/2025</p>
+          <h3>Analista de Dados</h3>
+          <p class="where">Atento <span>· alocado em cliente do setor de previdência</span></p>
+          <ul>
+            <li>Desenvolvimento com Databricks, SQL e Python: tratamento, modelagem e preparação de dados para análise.</li>
+            <li>Criação de painéis no Power BI e também no Databricks e no Salesforce, plataforma aprendida e dominada nesse período.</li>
+            <li>Levantamento de requisitos com stakeholders e criação/aprimoramento de dashboards operacionais, como Intraday e Micro Gestão.</li>
+            <li>Monitoramento de KPIs e rotinas de SLA, com melhorias de processo orientadas por dados.</li>
+          </ul>
+          <div class="tags"><span>Databricks</span><span>SQL</span><span>Python</span><span>Power BI</span><span>Salesforce</span></div>
+        </article>
+
+        <article class="job reveal">
+          <p class="when">ago/2022 — ago/2023</p>
+          <h3>Programador de Banco de Dados</h3>
+          <p class="where">IZIO</p>
+          <ul>
+            <li>Criação de painéis para clientes externos, com insights que apoiavam marketing, vendas, governança e desenvolvimento.</li>
+            <li>Desenvolvimento e manutenção de rotinas em banco de dados SQL para relatórios e dashboards em Power BI.</li>
+          </ul>
+          <div class="tags"><span>SQL</span><span>Power BI</span><span>Dashboards externos</span></div>
+        </article>
+
+        <article class="job reveal">
+          <p class="when">dez/2018 — ago/2023</p>
+          <h3>Computer Programmer</h3>
+          <p class="where">Priced</p>
+          <ul>
+            <li>Dados para aplicativo de cashback, com consultas e tratamento em SQL.</li>
+            <li>Relatórios e dashboards em Power BI com DAX para acompanhamento do produto e da operação.</li>
+            <li>Curadoria de dados para machine learning de captação de dados.</li>
+          </ul>
+          <div class="tags"><span>SQL</span><span>Power BI</span><span>DAX</span><span>Machine Learning</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="alt" id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">04</span>
+        <h2>Cases</h2>
+        <p>Entregas reais da trajetória, no formato que importa: qual era o problema, o que foi construído e o que mudou.</p>
+      </div>
+      <div class="cases">
+
+        <article class="case featured reveal">
+          <p class="ctx">POWER BI · MÚLTIPLAS ÁREAS</p>
+          <h3>Dashboards executivos e operacionais para a empresa inteira</h3>
+          <div class="psi">
+            <div><b>Problema</b><p>Áreas como governança, negócios, marketing, atendimento, experiência do cliente, vendas e diretoria precisavam enxergar os mesmos números, cada uma no seu recorte — sem depender de planilhas manuais e versões conflitantes.</p></div>
+            <div><b>Solução</b><p>Painéis em Power BI com modelagem dimensional, medidas DAX e RLS, sobre bases históricas e operacionais de milhões de registros, desenhados com cada área a partir dos seus KPIs.</p></div>
+            <div><b>Impacto</b><p>72 painéis entregues ao longo da carreira, utilizados por mais de 2.000 pessoas como fonte de decisão no dia a dia.</p></div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <p class="ctx">AUTOMAÇÃO · PYTHON &amp; SQL</p>
+          <h3>Automações que devolvem horas para a equipe</h3>
+          <div class="psi">
+            <div><b>Problema</b><p>Processos repetitivos consumiam o tempo das equipes: conferir erros na mão, subir tabelas uma a uma, tratar e inserir dados e lidar com imagens manualmente.</p></div>
+            <div><b>Solução</b><p>Automações de detecção de erros, carga automática de tabelas, tratamento e inserção de dados e automação de imagens, integradas à rotina de dados.</p></div>
+            <div><b>Impacto</b><p>Mais de 40 horas de trabalho manual economizadas por mês — tempo redirecionado para análise em vez de retrabalho.</p></div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <p class="ctx">IZIO · CLIENTES EXTERNOS</p>
+          <h3>Painéis com insights para clientes externos</h3>
+          <div class="psi">
+            <div><b>Problema</b><p>Clientes externos precisavam de leitura de dados que ajudasse a vender — e as áreas internas, de uma visão única para agir sobre ela.</p></div>
+            <div><b>Solução</b><p>Painéis construídos sobre rotinas SQL, com insights desenhados para marketing, vendas, governança e desenvolvimento consumirem direto.</p></div>
+            <div><b>Impacto</b><p>Marketing passou a usar os painéis para embasar ações de venda, com as demais áreas trabalhando sobre a mesma base de insights.</p></div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <p class="ctx">ATENTO · PREVIDÊNCIA</p>
+          <h3>Intraday e Micro Gestão: operação em tempo real</h3>
+          <div class="psi">
+            <div><b>Problema</b><p>A operação de atendimento precisava acompanhar KPIs e SLA ao longo do dia, não só no fechamento — em um ambiente corporativo de grande porte do setor de previdência.</p></div>
+            <div><b>Solução</b><p>Dashboards operacionais Intraday e Micro Gestão, com dados tratados em Databricks, SQL e Python e painéis em Power BI, Databricks e Salesforce, levantados junto aos stakeholders.</p></div>
+            <div><b>Impacto</b><p>Monitoramento contínuo de KPIs e SLA, com melhorias de processo orientadas por dados a partir do que os painéis revelavam.</p></div>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <p class="ctx">PRICED · MACHINE LEARNING</p>
+          <h3>Curadoria de dados para captação inteligente</h3>
+          <div class="psi">
+            <div><b>Problema</b><p>Um aplicativo de cashback depende de captar dados com qualidade; dado sujo na entrada vira decisão errada na saída.</p></div>
+            <div><b>Solução</b><p>Curadoria e tratamento dos dados em SQL, alimentando o machine learning de captação e os relatórios em Power BI/DAX de acompanhamento do produto.</p></div>
+            <div><b>Impacto</b><p>Base mais confiável para o modelo de captação e para a leitura de performance do aplicativo pelas áreas do negócio.</p></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS DEMONSTRATIVOS -->
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">05</span>
+        <h2>Projetos demonstrativos</h2>
+        <p>Nove relatórios interativos, um por setor, no estilo dos painéis que construo em Power BI. Clique em um setor e explore: filtre por segmento e período, clique nas barras e veja os números reagirem.</p>
+      </div>
+
+      <div class="demo-note reveal" role="note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <p><strong>Dados fictícios.</strong> Estes são projetos demonstrativos, criados com dados simulados para mostrar capacidade técnica de modelagem, visualização e leitura de indicadores. Não contêm dados reais de nenhuma empresa ou cliente.</p>
+      </div>
+
+      <div class="demo-grid reveal" role="group" aria-label="Escolha um relatório demonstrativo">
+        <button type="button" class="demo-btn" style="--c:#2dd4bf" data-report="bancario" aria-pressed="true">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10L12 4l9 6"/><path d="M4 10v8M9.3 10v8M14.7 10v8M20 10v8"/><path d="M2.5 21h19M2.5 18h19"/></svg></span>
+          <b>Bancário</b>
+          <span class="dsub">Inadimplência, carteira de crédito e desempenho por região</span>
+          <span class="dteaser">carteira R$ 4,8 bi · inadimpl. 3,8%</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#f5b544" data-report="oleo" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 3-6.5 6-11z"/></svg></span>
+          <b>Óleo e Gás</b>
+          <span class="dsub">Produção, paradas não programadas e segurança operacional</span>
+          <span class="dteaser">248 mil boe/d · eficiência 94,2%</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#5ea8ff" data-report="previdencia" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <b>Previdência</b>
+          <span class="dsub">Participantes, contribuições e rentabilidade por perfil</span>
+          <span class="dteaser">patrimônio R$ 12,4 bi · 86 mil part.</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#a78bfa" data-report="administracao" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13.5h18"/></svg></span>
+          <b>Administração</b>
+          <span class="dsub">Orçamento, despesas e centros de custo por diretoria</span>
+          <span class="dteaser">orçamento R$ 386 mi · execução 87,4%</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#fb7185" data-report="auditoria" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11l2 2 3.5-3.5"/></svg></span>
+          <b>Auditoria</b>
+          <span class="dsub">Apontamentos, nível de risco e prazos de correção</span>
+          <span class="dteaser">214 apontamentos · 23 críticos</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#4ade80" data-report="carros" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16l1.4-5.4A2 2 0 0 1 7.8 9h8.4a2 2 0 0 1 1.9 1.6L19.5 16"/><path d="M3 16h18v3.5h-2.2M3 19.5h2.2"/><circle cx="7.5" cy="19" r="1.9"/><circle cx="16.5" cy="19" r="1.9"/><path d="M9.4 19h5.2"/></svg></span>
+          <b>Carros</b>
+          <span class="dsub">Locação e frota: utilização, receita e custo de manutenção</span>
+          <span class="dteaser">frota 3.860 · utilização 82,6%</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#fb923c" data-report="vendas" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <b>Vendas</b>
+          <span class="dsub">Receita, funil de conversão e canais por região</span>
+          <span class="dteaser">receita R$ 128,4 mi · conversão 24,6%</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#22d3ee" data-report="produtos" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></span>
+          <b>Produtos</b>
+          <span class="dsub">Estoque, giro, margem e receita por categoria</span>
+          <span class="dteaser">12.480 SKUs · margem 34,2%</span>
+        </button>
+        <button type="button" class="demo-btn" style="--c:#f472b6" data-report="cinema" aria-pressed="false">
+          <span class="dic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></svg></span>
+          <b>Cinema</b>
+          <span class="dsub">Bilheteria, ocupação das salas e sessões por gênero</span>
+          <span class="dteaser">bilheteria R$ 42,7 mi · ocupação 38,4%</span>
+        </button>
+      </div>
+
+      <div class="demo-panel reveal" id="demoPanel">
+        <div class="demo-head">
+          <div class="dt">
+            <span class="dic" id="demoIcon" aria-hidden="true"></span>
+            <div>
+              <h3 id="demoTitle">Relatório</h3>
+              <p class="dsub" id="demoSubtitle"></p>
+            </div>
+          </div>
+          <span class="demo-badge">DADOS FICTÍCIOS · DEMONSTRAÇÃO</span>
+        </div>
+
+        <div class="demo-slicers">
+          <div class="demo-slicer">
+            <span class="slabel" id="demoSegLabel">Segmento</span>
+            <div class="opts" id="demoSegOpts" role="group" aria-labelledby="demoSegLabel"></div>
+          </div>
+          <div class="demo-slicer">
+            <span class="slabel" id="demoPerLabel">Período</span>
+            <div class="opts" role="group" aria-labelledby="demoPerLabel">
+              <button type="button" class="filter-btn" data-period="12" aria-pressed="true">12 meses</button>
+              <button type="button" class="filter-btn" data-period="6" aria-pressed="false">6 meses</button>
+              <button type="button" class="filter-btn" data-period="3" aria-pressed="false">Trimestre</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-kpis" id="demoKpis"></div>
+
+        <div class="demo-charts">
+          <div class="demo-chart" id="demoBarChart">
+            <div class="chead"><b id="demoBarTitle">Detalhamento</b><span>clique numa barra</span></div>
+            <div id="demoBars"></div>
+            <p class="bar-caption" id="demoBarCaption" aria-live="polite"></p>
+          </div>
+          <div class="demo-chart demo-line">
+            <div class="chead"><b id="demoLineTitle">Evolução mensal</b><span id="demoLineUnit"></span></div>
+            <div id="demoLine"></div>
+          </div>
+        </div>
+
+        <div class="demo-insight">
+          <span class="iic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+          </span>
+          <div aria-live="polite">
+            <h4>Leitura do analista</h4>
+            <p id="demoInsight"></p>
+          </div>
+        </div>
+
+        <p class="demo-foot" id="demoFoot"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICAÇÕES -->
+  <section class="alt" id="certificacoes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">06</span>
+        <h2>Certificações</h2>
+        <p>Atualização contínua em cloud, dados e IA — com foco no que a stack moderna de BI exige.</p>
+      </div>
+      <div class="cert-grid">
+        <article class="cert reveal">
+          <p class="yr">2026</p>
+          <h3>Databricks Fundamentals</h3>
+          <p>Databricks</p>
+        </article>
+        <article class="cert reveal">
+          <p class="yr">2026</p>
+          <h3>AWS Amazon Q Developer Fundamentals</h3>
+          <p>Amazon Web Services</p>
+        </article>
+        <article class="cert reveal">
+          <p class="yr">2026</p>
+          <h3>AWS Partner — Data and Analytics Essentials</h3>
+          <p>Amazon Web Services</p>
+        </article>
+        <article class="cert reveal">
+          <p class="yr">2025</p>
+          <h3>Oracle OCI Data Science Professional</h3>
+          <p>Oracle Cloud Infrastructure</p>
+        </article>
+        <article class="cert reveal">
+          <p class="yr">2025</p>
+          <h3>Oracle OCI AI Foundations Associate</h3>
+          <p>Oracle Cloud Infrastructure</p>
+        </article>
+        <article class="cert reveal">
+          <p class="yr">SCRUM</p>
+          <h3>Scrum Foundation Professional Certificate — SFPC</h3>
+          <p>Metodologias ágeis</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO + IDIOMAS -->
+  <section id="formacao">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="num">07</span>
+        <h2>Formação &amp; idiomas</h2>
+        <p>Três formações que se complementam: sistemas, dados e o rigor analítico da engenharia.</p>
+      </div>
+      <div class="edu-grid">
+        <div class="edu reveal">
+          <div class="item">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.5"/><path d="M22 10v6"/></svg>
+            </div>
+            <div>
+              <h3>Análise e Desenvolvimento de Sistemas</h3>
+              <p>UNIP — Universidade Paulista</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+            </div>
+            <div>
+              <h3>Ciência de Dados</h3>
+              <p>Escola DNC</p>
+            </div>
+          </div>
+          <div class="item">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+            </div>
+            <div>
+              <h3>Engenharia Civil</h3>
+              <p>Universidade Veiga de Almeida</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="langs" aria-label="Idiomas">
+            <div class="lang">
+              <b>Português</b>
+              <span class="lvl">Nativo <span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            </div>
+            <div class="lang">
+              <b>Inglês</b>
+              <span class="lvl">Avançado <span class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></span>
+            </div>
+            <div class="lang">
+              <b>Francês</b>
+              <span class="lvl">Básico <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></span>
+            </div>
+            <div class="lang">
+              <b>Japonês</b>
+              <span class="lvl">Básico <span class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <h2>Vamos conversar sobre dados?</h2>
+          <p>Seja para discutir BI, automações ou o próximo painel que a sua área precisa enxergar — o melhor canal é o LinkedIn, onde está minha trajetória completa e atualizada.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/bruno-rodrigues-morais/" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            linkedin.com/in/bruno-rodrigues-morais
+          </a>
+          <p class="loc">Bruno Rodrigues Morais · São Paulo, Brasil</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:var(--ink-2)">Bruno Rodrigues Morais</strong> — Senior Data Analyst @ Compass UOL</span>
+    <a href="https://www.linkedin.com/in/bruno-rodrigues-morais/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* gentle rise on scroll — content stays visible even if this never runs */
+  var els = document.querySelectorAll(".reveal");
+  if (!reduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    els.forEach(function(el){
+      if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add("pre");
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.remove("pre"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px 60px 0px" });
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){
+      els.forEach(function(el){ el.classList.remove("pre"); });
+    }, 3000);
+  }
+
+  /* count-up for numeric metrics */
+  function format(n, mode){
+    if (mode === "mil") return n.toLocaleString("pt-BR");
+    return String(n);
+  }
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    var mode = el.getAttribute("data-format");
+    if (reduced || isNaN(target)) { el.textContent = format(target, mode); return; }
+    var start = null, dur = 800;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = format(Math.round(target * eased), mode);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduced) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function(el){ cio.observe(el); });
+  } else {
+    counters.forEach(countUp);
+  }
+  /* ---------- painel interativo estilo Power BI ---------- */
+  var BI = {
+    geral: { title:"Visão geral da trajetória", subtitle:"72 painéis · 2.000+ pessoas · 7 áreas · 4 empresas",
+      panels:72, users:2000, plus:true,
+      detailTitle:"Visão geral",
+      desc:"Sete áreas e quatro empresas atendidas com painéis em Power BI, Databricks e Salesforce — da operação de atendimento à diretoria, sempre sobre bases de milhões de registros." },
+    area: {
+      governanca:{label:"Governança",panels:14,users:420,desc:"Indicadores de controle, qualidade de dados, SLA e conformidade — a visão que a gestão usa para acompanhar processos, riscos e aderência às regras do negócio."},
+      negocios:{label:"Negócios",panels:13,users:380,desc:"KPIs de performance, metas e leitura de resultados para gestores decidirem onde agir — sem depender de planilhas manuais ou versões conflitantes dos números."},
+      marketing:{label:"Marketing",panels:10,users:260,desc:"Campanhas, funil e aquisição com insights acionáveis — incluindo painéis para clientes externos que o marketing usava para embasar ações de venda."},
+      atendimento:{label:"Atendimento",panels:12,users:340,desc:"Operação acompanhada ao longo do dia: dashboards Intraday e Micro Gestão com KPIs, SLA e produtividade para corrigir a rota em tempo real."},
+      experiencia:{label:"Experiência do Cliente",panels:9,users:240,desc:"Jornada, satisfação e pontos de atrito do cliente transformados em indicadores que orientam melhoria contínua do atendimento e do produto."},
+      vendas:{label:"Vendas",panels:8,users:210,desc:"Pipeline, conversão e metas em uma leitura única para o time comercial priorizar carteira e oportunidades com base em dados."},
+      diretoria:{label:"Diretoria",panels:6,users:150,desc:"Visão executiva consolidada: poucos indicadores, muito contexto — o painel que a diretoria abre para decidir, com RLS e modelagem dimensional por trás."}
+    },
+    empresa: {
+      compass:{label:"Compass UOL",panels:24,users:780,desc:"Atuação atual como Senior Data Analyst: dashboards executivos e operacionais, modelagem e medidas DAX para squads, em bases históricas de milhões de registros."},
+      atento:{label:"Atento",panels:20,users:560,desc:"Alocado em cliente do setor de previdência: painéis em Power BI, Databricks e Salesforce, com dados tratados em Databricks, SQL e Python."},
+      izio:{label:"IZIO",panels:16,users:390,desc:"Painéis para clientes externos com insights para marketing vender, além de visões para vendas, governança e desenvolvimento sobre rotinas SQL."},
+      priced:{label:"Priced",panels:12,users:270,desc:"Dados de aplicativo de cashback: relatórios e dashboards em Power BI/DAX e curadoria de dados para o machine learning de captação."}
+    }
+  };
+  var shell=document.getElementById("biShell");
+  if (shell) {
+    var current={panels:72,users:2000,share:100};
+    var animId=null;
+    function fmt(n){return n.toLocaleString("pt-BR");}
+    function animateKpis(target){
+      var from={panels:current.panels,users:current.users,share:current.share};
+      var elP=document.getElementById("kpiPanels"),elU=document.getElementById("kpiUsers"),elS=document.getElementById("kpiShare");
+      if (reduced){ elP.textContent=fmt(target.panels); elU.textContent=fmt(target.users); elS.textContent=target.share; current=target; return; }
+      if (animId) cancelAnimationFrame(animId);
+      var start=null,dur=650;
+      function step(ts){
+        if(!start)start=ts;
+        var p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);
+        elP.textContent=fmt(Math.round(from.panels+(target.panels-from.panels)*e));
+        elU.textContent=fmt(Math.round(from.users+(target.users-from.users)*e));
+        elS.textContent=Math.round(from.share+(target.share-from.share)*e);
+        if(p<1){animId=requestAnimationFrame(step);}else{current=target;}
+      }
+      animId=requestAnimationFrame(step);
+    }
+    function select(type,key,scroll){
+      var d, isGeral=(type==="geral");
+      if (isGeral){ d=BI.geral; }
+      else { var item=BI[type][key]; if(!item)return;
+        d={title:(type==="area"?"Área · ":"Empresa · ")+item.label,
+           subtitle:item.panels+" painéis · "+fmt(item.users)+" pessoas impactadas",
+           panels:item.panels,users:item.users,plus:false,
+           detailTitle:item.label,desc:item.desc};
+      }
+      var share=Math.round(d.panels/72*100);
+      var hours=isGeral?40:Math.max(1,Math.round(40*d.panels/72));
+      document.getElementById("biTitle").textContent=d.title;
+      document.getElementById("biSubtitle").textContent=d.subtitle;
+      document.getElementById("kpiUsersPlus").style.display=d.plus?"":"none";
+      document.getElementById("kpiHours").innerHTML=isGeral
+        ? '40h<em>+</em><span style="font-size:15px;color:var(--ink-3);font-weight:600">/mês</span>'
+        : '≈'+hours+'h<span style="font-size:15px;color:var(--ink-3);font-weight:600">/mês</span>';
+      document.getElementById("detailTitle").textContent=d.detailTitle;
+      document.getElementById("detailDesc").textContent=d.desc;
+      document.getElementById("detailMeta").textContent=
+        d.panels+" painéis · "+fmt(d.users)+(d.plus?"+":"")+" pessoas · "+share+"% do total · "+
+        (isGeral?"40h+/mês":"≈"+hours+"h/mês")+" economizadas";
+      document.getElementById("donutPct").textContent=share+"%";
+      document.getElementById("donutVal").style.strokeDashoffset=(326.7*(1-share/100)).toFixed(1);
+      document.getElementById("biClear").disabled=isGeral;
+      shell.classList.toggle("has-filter",!isGeral);
+      document.querySelectorAll("[data-filter-type]").forEach(function(btn){
+        var match = isGeral
+          ? (btn.getAttribute("data-filter-type")==="geral")
+          : (btn.getAttribute("data-filter-type")===type && btn.getAttribute("data-filter-key")===key);
+        btn.setAttribute("aria-pressed", match?"true":"false");
+      });
+      animateKpis({panels:d.panels,users:d.users,share:share});
+      if (scroll){
+        document.getElementById("impacto").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+      }
+    }
+    document.querySelectorAll("[data-filter-type]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var type=btn.getAttribute("data-filter-type"),key=btn.getAttribute("data-filter-key");
+        var inHero=!!btn.closest(".hero");
+        /* clicar de novo no filtro ativo volta à visão geral */
+        if (type!=="geral" && btn.getAttribute("aria-pressed")==="true" && !inHero){ select("geral","geral",false); return; }
+        select(type,key,inHero);
+      });
+    });
+    document.getElementById("biClear").addEventListener("click",function(){select("geral","geral",false);});
+  }
+
+  /* ---------- projetos demonstrativos (dados fictícios) ---------- */
+  var REPORTS = {
+    bancario:{
+      title:"Bancário — Crédito e Inadimplência", color:"#2dd4bf",
+      subtitle:"Carteira de crédito, inadimplência acima de 90 dias e mix de produtos por região.",
+      segLabel:"Região",
+      segments:[
+        {label:"Sudeste",share:.46,note:"O Sudeste concentra 46% da carteira com inadimplência abaixo da média (3,5%) — escala com qualidade. O consignado segue como âncora de crescimento de baixo risco na região."},
+        {label:"Sul",share:.21,note:"O Sul tem a menor inadimplência da carteira (3,2%) e o maior ticket médio: perfil ideal para expandir imobiliário e veículos sem pressionar provisões."},
+        {label:"Nordeste",share:.19,note:"Atenção ao Nordeste: inadimplência de 4,5%, a maior do país, puxada por cartão e crédito pessoal. Recomendação: reforçar régua de cobrança e revisar limites de novos contratos."},
+        {label:"Centro-Oeste e Norte",share:.14,note:"Centro-Oeste e Norte crescem via agro, com inadimplência de 4,1% — acima da média, mas compatível com o ciclo sazonal das safras. Vale monitorar trimestralmente."}
+      ],
+      kpis:[
+        {l:"Carteira de crédito",v:4820,pre:"R$ ",suf:" mi",stock:true,delta:6.4},
+        {l:"Inadimplência 90+ dias",v:3.8,suf:"%",d:1,avg:true,factors:[.92,.85,1.18,1.08],delta:-0.3,deltaUnit:" p.p.",goodDown:true},
+        {l:"Clientes ativos",v:1284,suf:" mil",stock:true,delta:4.1},
+        {l:"Ticket médio por contrato",v:18450,pre:"R$ ",avg:true,factors:[1.06,1.12,.82,.97],delta:2.8}
+      ],
+      barTitle:"Carteira por produto", barFmt:{pre:"R$ ",suf:" mi"}, barStock:true,
+      bars:[["Consignado",1680],["Imobiliário",1240],["Veículos",860],["Cartão de crédito",640],["Agro",400]],
+      lineTitle:"Evolução da carteira", lineUnit:"R$ mi", lineStock:true,
+      line:[3980,4055,4120,4210,4295,4360,4445,4510,4590,4665,4740,4820],
+      insight:"A carteira cresceu 21% em 12 meses mantendo a inadimplência em queda (4,1% → 3,8%): crescimento saudável, puxado por consignado e imobiliário, produtos de menor risco. O ponto de atenção é regional — o Nordeste concentra o maior índice de atraso e merece ação de cobrança direcionada.",
+      stack:"Power BI · SQL · modelagem dimensional · RLS por agência"
+    },
+    oleo:{
+      title:"Óleo e Gás — Produção e Segurança", color:"#f5b544",
+      subtitle:"Produção média, paradas não programadas e indicadores de segurança por ativo.",
+      segLabel:"Ativo",
+      segments:[
+        {label:"Bacia de Campos",share:.38,note:"Campos é o maior produtor, mas também o ativo com mais paradas por equipamentos antigos. Um programa de manutenção preditiva aqui tem o maior retorno da carteira."},
+        {label:"Pré-sal de Santos",share:.34,note:"O pré-sal de Santos combina alta produção com a melhor eficiência operacional (97,1%) — referência interna de práticas para os demais ativos."},
+        {label:"Onshore BA/RN",share:.16,note:"Os campos terrestres têm custo por barril mais alto e eficiência de 90,6%. A leitura é de otimização: reduzir paradas de processo antes de investir em novos poços."},
+        {label:"Gás natural",share:.12,note:"O gás natural é o segmento que mais cresce e o de operação mais estável — estratégico para diversificar a receita e reduzir exposição ao preço do óleo."}
+      ],
+      kpis:[
+        {l:"Produção média",v:248,suf:" mil boe/d",stock:true,delta:3.9},
+        {l:"Eficiência operacional",v:94.2,suf:"%",d:1,avg:true,factors:[.985,1.031,.962,1.012],delta:1.2,deltaUnit:" p.p."},
+        {l:"Paradas não programadas",v:37,goodDown:true,delta:-12.5},
+        {l:"Taxa de incidentes (TFCA)",v:0.84,d:2,avg:true,factors:[1.08,.79,1.19,.95],delta:-0.11,goodDown:true}
+      ],
+      barTitle:"Paradas por causa (período)", barFmt:{suf:" paradas"},
+      bars:[["Equipamentos",14],["Manutenção",9],["Clima e mar",8],["Processo",6]],
+      lineTitle:"Produção média mensal", lineUnit:"mil boe/d", lineStock:true,
+      line:[231,236,229,240,244,238,246,251,247,253,250,248],
+      insight:"A produção subiu para 248 mil boe/d com eficiência de 94,2% e queda de 12,5% nas paradas não programadas. Equipamentos respondem por 38% das paradas — concentrar manutenção preditiva na Bacia de Campos é a alavanca mais clara de ganho.",
+      stack:"Power BI · Python · séries temporais · alertas de desvio"
+    },
+    previdencia:{
+      title:"Previdência — Participantes e Rentabilidade", color:"#5ea8ff",
+      subtitle:"Patrimônio, participantes, contribuições e rentabilidade por perfil de investimento.",
+      segLabel:"Perfil",
+      segments:[
+        {label:"Conservador",share:.42,note:"O perfil conservador reúne 42% do patrimônio com rentabilidade de 10,4% em 12 meses — previsibilidade para quem está perto da aposentadoria, com espaço para migrar parte ao moderado."},
+        {label:"Moderado",share:.35,note:"O moderado entrega 12,3% em 12 meses com volatilidade controlada: é o perfil com melhor relação risco-retorno da base e o que mais recebe novas adesões."},
+        {label:"Arrojado",share:.23,note:"O arrojado rendeu 14,9% em 12 meses, mas concentra resgates em meses de queda da bolsa. Comunicação proativa nos períodos de volatilidade reduziria a saída por pânico."}
+      ],
+      kpis:[
+        {l:"Patrimônio do plano",v:12.4,pre:"R$ ",suf:" bi",d:1,stock:true,delta:9.7},
+        {l:"Participantes ativos",v:86420,stock:true,delta:3.2},
+        {l:"Rentabilidade 12 meses",v:11.8,suf:"%",d:1,avg:true,factors:[.88,1.04,1.26],delta:1.6,deltaUnit:" p.p."},
+        {l:"Contribuições por mês",v:48.6,pre:"R$ ",suf:" mi",d:1,stock:true,delta:5.3}
+      ],
+      barTitle:"Alocação da carteira", barFmt:{suf:"%"},
+      bars:[["Renda fixa",58],["Multimercado",18],["Renda variável",14],["Imobiliário",6],["Exterior",4]],
+      lineTitle:"Evolução do patrimônio", lineUnit:"R$ bi", lineStock:true, lineD:1,
+      line:[10.9,11.0,11.2,11.1,11.4,11.5,11.7,11.8,12.0,12.1,12.3,12.4],
+      insight:"O patrimônio chegou a R$ 12,4 bi com rentabilidade de 11,8% em 12 meses — acima da meta atuarial típica (IPCA + 5%). A alocação segue majoritariamente em renda fixa (58%), coerente com o perfil da base, e as contribuições mensais crescem 5,3% ao ano.",
+      stack:"Power BI · Databricks · SQL · acompanhamento atuarial"
+    },
+    administracao:{
+      title:"Administração — Orçamento e Despesas", color:"#a78bfa",
+      subtitle:"Execução orçamentária, despesas por natureza e centros de custo por diretoria.",
+      segLabel:"Diretoria",
+      segments:[
+        {label:"Operações",share:.34,note:"Operações é a maior consumidora do orçamento (34%) e executa 91,2% do previsto — dentro do planejado, mas com serviços de terceiros crescendo acima da inflação."},
+        {label:"Comercial",share:.27,note:"O Comercial executa 84,6% do orçamento com viagens e eventos abaixo do previsto: há margem para realocar verba para campanhas de fim de período."},
+        {label:"Tecnologia",share:.22,note:"Tecnologia já executou 93,8% do orçamento, puxada por nuvem e licenças. Sem revisão, estoura o teto antes do fechamento — vale renegociar contratos anuais."},
+        {label:"Corporativo",share:.17,note:"O Corporativo é a diretoria mais enxuta: 17% das despesas e execução de 79,4%. Facilities concentra a maior oportunidade de renegociação."}
+      ],
+      kpis:[
+        {l:"Orçamento anual",v:386,pre:"R$ ",suf:" mi",stock:true,delta:4.8},
+        {l:"Execução orçamentária",v:87.4,suf:"%",d:1,avg:true,factors:[1.043,.968,1.073,.908],delta:2.1,deltaUnit:" p.p."},
+        {l:"Despesas no período",v:334.6,pre:"R$ ",suf:" mi",d:1,delta:5.6},
+        {l:"Centros de custo ativos",v:142,stock:true,delta:2.9}
+      ],
+      barTitle:"Despesas por natureza", barFmt:{pre:"R$ ",suf:" mi"},
+      bars:[["Pessoal",148],["Serviços de terceiros",86],["Tecnologia",64],["Viagens e eventos",47],["Facilities",41]],
+      lineTitle:"Despesas mensais", lineUnit:"R$ mi", lineD:1,
+      line:[24.8,25.6,27.1,26.4,28.2,27.5,29.0,28.4,29.6,30.1,29.2,31.0],
+      insight:"A execução está em 87,4% do orçamento anual de R$ 386 mi, ritmo compatível com o calendário. Pessoal e terceiros somam 61% das despesas — qualquer programa de eficiência precisa olhar para esses dois blocos, e Tecnologia é a diretoria mais perto do teto.",
+      stack:"Power BI · Excel · SQL · controle orçamentário"
+    },
+    auditoria:{
+      title:"Auditoria — Apontamentos e Riscos", color:"#fb7185",
+      subtitle:"Apontamentos abertos, criticidade, prazos de correção e planos de ação por área.",
+      segLabel:"Área auditada",
+      segments:[
+        {label:"Financeiro",share:.28,note:"O Financeiro concentra apontamentos de conciliação e alçadas de aprovação. O prazo médio de correção (41 dias) é o melhor da casa — o problema é volume, não velocidade."},
+        {label:"Operações",share:.31,note:"Operações tem o maior volume de apontamentos (31%) e o maior prazo médio, 54 dias. Padronizar procedimentos nas unidades reduziria a reincidência."},
+        {label:"Tecnologia da Informação",share:.24,note:"Em TI, os apontamentos críticos envolvem acessos privilegiados e gestão de mudanças. É a área com maior risco residual, mesmo não sendo a de maior volume."},
+        {label:"Comercial",share:.17,note:"O Comercial tem menos apontamentos e 86% dos planos no prazo — mas os itens envolvem descontos e comissões, sensíveis para receita e compliance."}
+      ],
+      kpis:[
+        {l:"Apontamentos abertos",v:214,stock:true,goodDown:true,delta:-8.2},
+        {l:"Apontamentos críticos",v:23,stock:true,goodDown:true,delta:-17.9},
+        {l:"Prazo médio de correção",v:46,suf:" dias",avg:true,factors:[.89,1.17,.98,.85],goodDown:true,delta:-6.1},
+        {l:"Planos de ação no prazo",v:78.5,suf:"%",d:1,avg:true,factors:[1.02,.94,.99,1.10],delta:4.3,deltaUnit:" p.p."}
+      ],
+      barTitle:"Apontamentos por risco", barFmt:{suf:" itens"},
+      bars:[["Crítico",23],["Alto",58],["Médio",84],["Baixo",49]],
+      lineTitle:"Apontamentos encerrados por mês", lineUnit:"itens",
+      line:[14,17,15,19,22,18,21,24,20,23,26,25],
+      insight:"Os apontamentos abertos caíram 8,2% e os críticos, 17,9% — a governança está funcionando. Ainda assim, 23 itens críticos e prazo médio de 46 dias pedem foco: Operações pelo volume e TI pelo risco residual de acessos.",
+      stack:"Power BI · SQL · matriz de riscos · acompanhamento de planos"
+    },
+    carros:{
+      title:"Carros — Locação e Frota", color:"#4ade80",
+      subtitle:"Utilização da frota, receita de locação e custo de manutenção por categoria.",
+      segLabel:"Categoria",
+      segments:[
+        {label:"Econômicos",share:.41,note:"Econômicos são 41% da frota com utilização de 86,4% — o motor da operação. O custo de manutenção por veículo é o menor, sustentando a margem do varejo."},
+        {label:"SUVs",share:.27,note:"SUVs têm a maior diária média e utilização de 84,1%, crescendo no corporativo. É a categoria com melhor retorno por veículo da frota."},
+        {label:"Utilitários",share:.19,note:"Utilitários atendem contratos B2B de longo prazo: utilização estável (79,8%), mas manutenção mais cara pelo uso severo. Vale revisar o ciclo de renovação."},
+        {label:"Premium",share:.13,note:"Premium é vitrine e margem: só 13% da frota, utilização de 71,3% e o maior custo por veículo. Crescer aqui exige demanda corporativa garantida."}
+      ],
+      kpis:[
+        {l:"Frota ativa",v:3860,suf:" veículos",stock:true,delta:6.8},
+        {l:"Utilização média",v:82.6,suf:"%",d:1,avg:true,factors:[1.046,1.018,.966,.863],delta:2.4,deltaUnit:" p.p."},
+        {l:"Receita de locação (mês)",v:9.84,pre:"R$ ",suf:" mi",d:2,stock:true,delta:8.1},
+        {l:"Manutenção por veículo/mês",v:412,pre:"R$ ",avg:true,factors:[.78,1.09,1.24,1.52],goodDown:true,delta:3.7}
+      ],
+      barTitle:"Veículos por canal de locação", barFmt:{suf:" veículos"},
+      bars:[["Corporativo",1480],["Varejo (balcão)",1120],["App e online",860],["Assinatura mensal",400]],
+      lineTitle:"Utilização mensal da frota", lineUnit:"%", lineAvg:true,
+      line:[76.2,77.8,79.1,78.4,80.6,81.9,83.5,84.2,82.8,83.1,82.2,82.6],
+      insight:"Utilização de 82,6% com receita mensal de R$ 9,84 mi: a frota está bem dimensionada. O canal corporativo lidera (38% dos veículos) e o app é o que mais cresce — a assinatura mensal, ainda pequena, é a aposta de receita recorrente.",
+      stack:"Power BI · Python · otimização de frota · precificação"
+    },
+    vendas:{
+      title:"Vendas — Receita e Funil", color:"#fb923c",
+      subtitle:"Receita, pedidos, ticket médio e conversão do funil por região e canal.",
+      segLabel:"Região",
+      segments:[
+        {label:"Sudeste",share:.44,note:"O Sudeste responde por 44% da receita com conversão de 26,8% — acima da média. O canal direto é o mais forte aqui e sustenta o ticket médio."},
+        {label:"Sul",share:.22,note:"O Sul tem o maior ticket médio (R$ 7.590) e conversão consistente. Carteira madura: o crescimento virá de mix e cross-sell, não de volume."},
+        {label:"Nordeste",share:.20,note:"O Nordeste é a região que mais cresce em pedidos, mas converte 20,9% — abaixo da média. Capacitar o time e revisar o funil local destrava receita rápida."},
+        {label:"Centro-Oeste",share:.14,note:"Centro-Oeste é menor e mais sazonal, ligado ao agronegócio. Campanhas alinhadas ao calendário da safra melhoram a previsibilidade do trimestre."}
+      ],
+      kpis:[
+        {l:"Receita no período",v:128.4,pre:"R$ ",suf:" mi",d:1,delta:11.6},
+        {l:"Pedidos fechados",v:18940,delta:7.9},
+        {l:"Ticket médio",v:6780,pre:"R$ ",avg:true,factors:[1.04,1.12,.86,.98],delta:3.4},
+        {l:"Conversão do funil",v:24.6,suf:"%",d:1,avg:true,factors:[1.089,1.02,.85,.94],delta:1.8,deltaUnit:" p.p."}
+      ],
+      barTitle:"Receita por canal", barFmt:{pre:"R$ ",suf:" mi",d:1},
+      bars:[["Venda direta",52.6],["E-commerce",38.2],["Parceiros",24.8],["Inside sales",12.8]],
+      lineTitle:"Receita mensal", lineUnit:"R$ mi", lineD:1,
+      line:[8.6,9.1,9.8,9.4,10.2,10.6,11.0,10.7,11.3,11.8,12.4,13.5],
+      insight:"Receita de R$ 128,4 mi no período, +11,6% sobre o anterior, com conversão do funil subindo para 24,6%. O e-commerce já é o segundo canal (30%) e o Nordeste é a maior oportunidade: volume crescendo, conversão ainda abaixo da média.",
+      stack:"Power BI · Salesforce · SQL · funil e forecast"
+    },
+    produtos:{
+      title:"Produtos — Estoque, Giro e Margem", color:"#22d3ee",
+      subtitle:"SKUs ativos, giro de estoque, margem bruta e receita por categoria.",
+      segLabel:"Categoria",
+      segments:[
+        {label:"Eletrônicos",share:.36,note:"Eletrônicos lideram a receita (36%), mas com a menor margem (27,4%) e o maior estoque parado. Negociar prazos e girar modelos antigos protege o caixa."},
+        {label:"Casa e Cozinha",share:.28,note:"Casa e Cozinha combina margem de 36,8% com giro saudável — categoria equilibrada, ideal para campanhas de combo com Beleza."},
+        {label:"Beleza",share:.21,note:"Beleza tem a maior margem (44,6%) e o giro mais rápido (7,9x): cada real de estoque aqui trabalha mais. Ampliar o sortimento é a aposta natural."},
+        {label:"Esporte",share:.15,note:"Esporte é sazonal e gira 4,6x, com picos no verão e em grandes eventos. O planejamento de compra precisa seguir o calendário esportivo."}
+      ],
+      kpis:[
+        {l:"SKUs ativos",v:12480,stock:true,delta:5.2},
+        {l:"Giro de estoque (ano)",v:5.8,suf:"x",d:1,avg:true,factors:[.91,1.03,1.36,.79],delta:0.4,deltaUnit:"x"},
+        {l:"Margem bruta",v:34.2,suf:"%",d:1,avg:true,factors:[.80,1.08,1.30,.96],delta:1.1,deltaUnit:" p.p."},
+        {l:"Estoque parado (+90 dias)",v:6.3,pre:"R$ ",suf:" mi",d:1,stock:true,goodDown:true,delta:-9.4}
+      ],
+      barTitle:"Receita por categoria", barFmt:{pre:"R$ ",suf:" mi",d:1},
+      bars:[["Eletrônicos",44.1],["Casa e Cozinha",33.8],["Beleza",25.4],["Esporte",18.9]],
+      lineTitle:"Receita mensal", lineUnit:"R$ mi", lineD:1,
+      line:[8.2,8.5,9.1,8.8,9.4,9.9,10.3,10.0,10.6,11.1,11.8,12.5],
+      insight:"Margem bruta de 34,2% e giro de 5,8x ao ano indicam operação saudável, com estoque parado caindo 9,4%. Beleza é a categoria mais eficiente; Eletrônicos, a que mais prende capital — o equilíbrio entre as duas define o resultado.",
+      stack:"Power BI · SQL · curva ABC · análise de margem"
+    },
+    cinema:{
+      title:"Cinema — Bilheteria e Ocupação", color:"#f472b6",
+      subtitle:"Bilheteria, espectadores, ocupação das salas e sessões por gênero.",
+      segLabel:"Gênero",
+      segments:[
+        {label:"Ação",share:.32,note:"Ação lidera a bilheteria (32%) com ocupação de 44,2% nas sessões da noite. Estreias de franquias concentram o resultado — o calendário de lançamentos manda no trimestre."},
+        {label:"Comédia",share:.24,note:"Comédia nacional segura a grade nos meses sem blockbuster, com ocupação estável de 36,8% e o menor custo de aquisição de público."},
+        {label:"Drama",share:.18,note:"Drama tem ocupação menor (29,5%), mas público fiel e ticket médio maior em salas premium. Funciona como programação de nicho rentável."},
+        {label:"Animação e Família",share:.26,note:"Animação e Família dominam matinês e fins de semana, com ocupação de 41,7% e a maior venda de bombonière por espectador da rede."}
+      ],
+      kpis:[
+        {l:"Bilheteria no período",v:42.7,pre:"R$ ",suf:" mi",d:1,delta:9.3},
+        {l:"Espectadores",v:1842,suf:" mil",delta:6.7},
+        {l:"Ocupação média das salas",v:38.4,suf:"%",d:1,avg:true,factors:[1.15,.96,.77,1.09],delta:2.2,deltaUnit:" p.p."},
+        {l:"Ticket médio",v:23.18,pre:"R$ ",d:2,avg:true,factors:[1.03,.97,1.08,.94],delta:2.5}
+      ],
+      barTitle:"Sessões por faixa de horário", barFmt:{suf:" sessões"},
+      bars:[["Noite (18h–23h)",4980],["Tarde (13h–18h)",3260],["Matinê (10h–13h)",1840],["Madrugada",620]],
+      lineTitle:"Espectadores por mês", lineUnit:"mil",
+      line:[118,124,131,127,142,158,171,166,149,154,162,180],
+      insight:"Bilheteria de R$ 42,7 mi com 1,84 milhão de espectadores e ocupação média de 38,4% — acima do padrão do setor. A noite concentra 47% das sessões; o desafio é encher a tarde em dias úteis, onde há sala ociosa e custo fixo já pago.",
+      stack:"Power BI · Python · grade de sessões · precificação dinâmica"
+    }
+  };
+
+  var demoPanel=document.getElementById("demoPanel");
+  if (demoPanel) {
+    var MONTHS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+    var PERIOD_FACTOR={12:1,6:.52,3:.27};
+    var state={report:"bancario",segment:-1,period:12,bar:-1};
+    var els={
+      title:document.getElementById("demoTitle"),subtitle:document.getElementById("demoSubtitle"),
+      icon:document.getElementById("demoIcon"),segLabel:document.getElementById("demoSegLabel"),
+      segOpts:document.getElementById("demoSegOpts"),kpis:document.getElementById("demoKpis"),
+      barTitle:document.getElementById("demoBarTitle"),bars:document.getElementById("demoBars"),
+      barChart:document.getElementById("demoBarChart"),barCaption:document.getElementById("demoBarCaption"),
+      lineTitle:document.getElementById("demoLineTitle"),lineUnit:document.getElementById("demoLineUnit"),
+      line:document.getElementById("demoLine"),insight:document.getElementById("demoInsight"),
+      foot:document.getElementById("demoFoot")
+    };
+    function fmtNum(v,d){
+      return v.toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+    }
+    function fmtVal(v,f){ return (f.pre||"")+fmtNum(v,f.d)+(f.suf||""); }
+    function segShare(r){ return state.segment<0?1:r.segments[state.segment].share; }
+    function kpiValue(r,k){
+      if (k.avg){
+        return state.segment<0 ? k.v : k.v*k.factors[state.segment];
+      }
+      var v=k.v*segShare(r);
+      if (!k.stock) v*=PERIOD_FACTOR[state.period];
+      return v;
+    }
+    function renderSegOpts(r){
+      els.segLabel.textContent=r.segLabel;
+      var html='<button type="button" class="filter-btn" data-segment="-1" aria-pressed="'+(state.segment<0)+'">Todos</button>';
+      r.segments.forEach(function(s,i){
+        html+='<button type="button" class="filter-btn" data-segment="'+i+'" aria-pressed="'+(state.segment===i)+'">'+s.label+'</button>';
+      });
+      els.segOpts.innerHTML=html;
+      els.segOpts.querySelectorAll("[data-segment]").forEach(function(b){
+        b.addEventListener("click",function(){
+          state.segment=parseInt(b.getAttribute("data-segment"),10);
+          state.bar=-1;
+          render(false);
+        });
+      });
+    }
+    function renderKpis(r){
+      els.kpis.innerHTML=r.kpis.map(function(k){
+        var good=(k.delta>=0)!==!!k.goodDown;
+        var arrow=k.delta>=0?"▲":"▼";
+        var dDec=Math.abs(k.delta)<0.2?2:(String(k.delta).indexOf(".")>-1?1:0);
+        var dTxt=arrow+" "+fmtNum(Math.abs(k.delta),dDec).replace(",0","")+(k.deltaUnit||"%")+" vs. período anterior";
+        return '<div class="demo-kpi"><div class="n">'+fmtVal(kpiValue(r,k),k)+'</div>'+
+               '<div class="l">'+k.l+'</div>'+
+               '<div class="delta '+(good?"good":"bad")+'">'+dTxt+'</div></div>';
+      }).join("");
+    }
+    function renderBars(r){
+      els.barTitle.textContent=r.barTitle;
+      var scale=segShare(r)*PERIOD_FACTOR[state.period];
+      /* barras de estoque/percentual não escalam com o período */
+      if (r.barStock||r.barFmt.suf==="%"||r.barFmt.suf===" itens"||r.barFmt.suf===" veículos") scale=segShare(r);
+      var vals=r.bars.map(function(b){return b[1]*scale;});
+      var max=Math.max.apply(null,vals), total=vals.reduce(function(a,b){return a+b;},0);
+      els.bars.innerHTML=r.bars.map(function(b,i){
+        var pct=total?Math.round(vals[i]/total*100):0;
+        return '<button type="button" class="demo-bar" data-bar="'+i+'" aria-pressed="'+(state.bar===i)+'" '+
+          'aria-label="'+b[0]+': '+fmtVal(vals[i],r.barFmt)+', '+pct+'% do total">'+
+          '<span class="blabel">'+b[0]+'</span>'+
+          '<span class="track"><span class="fill" style="width:'+(max?Math.round(vals[i]/max*100):0)+'%"></span></span>'+
+          '<span class="bval"><b>'+fmtVal(vals[i],r.barFmt)+'</b>'+pct+'% do total</span></button>';
+      }).join("");
+      els.barChart.classList.toggle("has-sel",state.bar>=0);
+      if (state.bar>=0){
+        var b=r.bars[state.bar], pct2=total?Math.round(vals[state.bar]/total*100):0;
+        els.barCaption.innerHTML="<b>"+b[0]+"</b> representa "+pct2+"% do total ("+fmtVal(vals[state.bar],r.barFmt)+") neste recorte. Clique de novo para limpar.";
+      } else {
+        els.barCaption.textContent="Total do recorte: "+fmtVal(total,r.barFmt)+". Clique numa barra para destacar.";
+      }
+      els.bars.querySelectorAll("[data-bar]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var i=parseInt(btn.getAttribute("data-bar"),10);
+          state.bar=(state.bar===i?-1:i);
+          renderBars(r);
+        });
+      });
+    }
+    function renderLine(r){
+      els.lineTitle.textContent=r.lineTitle;
+      els.lineUnit.textContent=r.lineUnit;
+      var n=state.period;
+      var raw=r.line.slice(12-n), labels=MONTHS.slice(12-n);
+      var factor;
+      if (r.lineAvg){
+        factor=state.segment<0?1:r.kpis[1].factors[state.segment];
+      } else {
+        factor=segShare(r);
+      }
+      var vals=raw.map(function(v){return v*factor;});
+      var W=560,H=230,padL=8,padR=8,padT=26,padB=30;
+      var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+      var span=(max-min)||1; min-=span*.18; max+=span*.18;
+      function X(i){return padL+(W-padL-padR)*(n===1?.5:i/(n-1));}
+      function Y(v){return padT+(H-padT-padB)*(1-(v-min)/(max-min));}
+      var pts=vals.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1);}).join(" ");
+      var area="M"+X(0).toFixed(1)+","+(H-padB)+" L"+vals.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1);}).join(" L")+" L"+X(n-1).toFixed(1)+","+(H-padB)+" Z";
+      var grid="",texts="",dots="";
+      [.25,.55,.85].forEach(function(p){
+        var y=padT+(H-padT-padB)*p;
+        grid+='<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#1a2635" stroke-width="1"/>';
+      });
+      vals.forEach(function(v,i){
+        var showLabel=(n<=6)||(i%2===0)||(i===n-1);
+        if (showLabel) texts+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="12" fill="#7e8fa3" font-family="IBM Plex Mono,monospace">'+labels[i]+'</text>';
+        dots+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="'+(i===n-1?4.5:3)+'" fill="'+r.color+'"><title>'+labels[i]+": "+fmtNum(v,r.lineD||0)+" "+r.lineUnit+"</title></circle>";
+      });
+      var first=vals[0],last=vals[n-1];
+      var varPct=first?((last-first)/first*100):0;
+      texts+='<text x="'+X(0).toFixed(1)+'" y="'+(Y(first)-12).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="600" fill="#b8c4d2" font-family="IBM Plex Mono,monospace">'+fmtNum(first,r.lineD||0)+'</text>';
+      texts+='<text x="'+X(n-1).toFixed(1)+'" y="'+(Y(last)-12).toFixed(1)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+r.color+'" font-family="IBM Plex Mono,monospace">'+fmtNum(last,r.lineD||0)+'</text>';
+      els.line.innerHTML='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+r.lineTitle+": de "+fmtNum(first,r.lineD||0)+" para "+fmtNum(last,r.lineD||0)+" "+r.lineUnit+' no período ('+(varPct>=0?"+":"")+fmtNum(varPct,1)+'%)">'+
+        grid+'<path d="'+area+'" fill="'+r.color+'" opacity="0.12"/>'+
+        '<polyline points="'+pts+'" fill="none" stroke="'+r.color+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+        dots+texts+"</svg>"+
+        '<p class="bar-caption">Variação no período: <b>'+(varPct>=0?"+":"")+fmtNum(varPct,1)+'%</b> · último mês: '+fmtNum(last,r.lineD||0)+" "+r.lineUnit+"</p>";
+    }
+    function render(scroll){
+      var r=REPORTS[state.report];
+      demoPanel.style.setProperty("--rep",r.color);
+      els.title.textContent=r.title;
+      els.subtitle.textContent=r.subtitle;
+      renderSegOpts(r);
+      renderKpis(r);
+      renderBars(r);
+      renderLine(r);
+      els.insight.textContent=state.segment<0?r.insight:r.segments[state.segment].note;
+      var segName=state.segment<0?"todos os segmentos":r.segments[state.segment].label;
+      els.foot.textContent="Recorte: "+segName+" · últimos "+state.period+" meses · dados fictícios simulados · stack: "+r.stack;
+      document.querySelectorAll("[data-report]").forEach(function(b){
+        b.setAttribute("aria-pressed",b.getAttribute("data-report")===state.report?"true":"false");
+      });
+      document.querySelectorAll("[data-period]").forEach(function(b){
+        b.setAttribute("aria-pressed",parseInt(b.getAttribute("data-period"),10)===state.period?"true":"false");
+      });
+      if (scroll) demoPanel.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+    }
+    document.querySelectorAll("[data-report]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        state.report=btn.getAttribute("data-report");
+        state.segment=-1; state.bar=-1;
+        var svg=btn.querySelector("svg");
+        if (svg) els.icon.innerHTML=svg.outerHTML.replace('width="23" height="23"','width="27" height="27"');
+        render(true);
+      });
+    });
+    document.querySelectorAll("[data-period]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        state.period=parseInt(btn.getAttribute("data-period"),10);
+        render(false);
+      });
+    });
+    var firstBtn=document.querySelector('[data-report="bancario"] svg');
+    if (firstBtn) els.icon.innerHTML=firstBtn.outerHTML.replace('width="23" height="23"','width="27" height="27"');
+    render(false);
+  }
+
+})();
+</script>
+</body>
+</html>
